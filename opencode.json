@@ -10,7 +10,7 @@
         "command": "npx",
         "args": ["-y", "@testomatio/mcp@latest"],
         "env": {
-          "TESTOMATIO_PROJECT_TOKEN": "tstmt_EDcwmaqar9U71a5cK3_kwD9dB5eiFLezqQ1797077342",
+          "TESTOMATIO_PROJECT_TOKEN": "{env:TESTOMATIO_PROJECT_TOKEN}",
           "TESTOMATIO_PROJECT_ID": "qai_07",
           "TESTOMATIO_BASE_URL": "https://app.testomat.io"
         }

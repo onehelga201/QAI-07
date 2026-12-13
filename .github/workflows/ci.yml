@@ -1,0 +1,25 @@
+name: evals-ci
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile eval scripts
+        run: python -m compileall -q evals
+
+      - name: Run eval unit tests
+        run: python -m unittest discover -s evals/tests -v
+
+      - name: Validate dataset and runner configuration (dry-run)
+        run: python evals/eval_runner.py --dry-run --allow-production
