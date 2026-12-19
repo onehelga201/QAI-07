@@ -1,3 +1,4 @@
+import atexit
 import json
 import os
 import shutil
@@ -14,6 +15,50 @@ from evaluator import evaluate_response
 for stream in (sys.stdout, sys.stderr):
     if hasattr(stream, "reconfigure"):
         stream.reconfigure(encoding="utf-8", errors="replace")
+
+# =============================================================
+# ЛОГИРОВАНИЕ ВЫВОДА
+# =============================================================
+
+# Дублируем весь stdout/stderr в файл, чтобы лог сохранялся
+# после каждого запуска (в том числе при падении с ошибкой).
+results_dir = Path(__file__).parent / "results"
+results_dir.mkdir(parents=True, exist_ok=True)
+
+run_timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+log_file_path = results_dir / f"{run_timestamp}_run.log"
+log_file = open(log_file_path, "w", encoding="utf-8")
+
+
+class TeeStream:
+    """Пишет одновременно в исходный поток и в лог-файл."""
+
+    def __init__(self, stream, log):
+        self._stream = stream
+        self._log = log
+
+    def write(self, data):
+        written = self._stream.write(data)
+        if not self._log.closed:
+            self._log.write(data)
+        self.flush()
+        return written
+
+    def flush(self):
+        self._stream.flush()
+        if not self._log.closed:
+            self._log.flush()
+
+    def isatty(self):
+        return self._stream.isatty()
+
+    def __getattr__(self, name):
+        return getattr(self._stream, name)
+
+
+sys.stdout = TeeStream(sys.stdout, log_file)
+sys.stderr = TeeStream(sys.stderr, log_file)
+atexit.register(log_file.close)
 
 # =============================================================
 # PATHS
@@ -120,6 +165,35 @@ if not isinstance(eval_cases, list) or not eval_cases:
         "список Eval Cases (test_cases)."
     )
 
+# Опциональная фильтрация Eval Cases по ID:
+# py evals/eval_runner.py AI_EVAL_002 [AI_EVAL_003 ...]
+selected_ids = [
+    arg for arg in sys.argv[1:]
+    if not arg.startswith("-")
+]
+
+if selected_ids:
+    available_ids = {
+        eval_case.get("id")
+        for eval_case in eval_cases
+        if isinstance(eval_case, dict)
+    }
+    unknown_ids = [
+        case_id
+        for case_id in selected_ids
+        if case_id not in available_ids
+    ]
+    if unknown_ids:
+        raise RuntimeError(
+            f"Неизвестные ID Eval Cases: {', '.join(unknown_ids)}"
+        )
+    selected_ids_set = set(selected_ids)
+    eval_cases = [
+        eval_case
+        for eval_case in eval_cases
+        if eval_case.get("id") in selected_ids_set
+    ]
+
 # Проверяем схему каждого Eval Case до запуска агента.
 for eval_case in eval_cases:
     if not isinstance(eval_case, dict):
@@ -192,6 +266,7 @@ for page_id, page_eval_cases in cases_by_page.items():
 
     print(f"Источник требований: {source}")
     print(f"pageId: {page_id}")
+    print(f"Лог запуска: {log_file_path}")
 
     print(
         f"Количество Eval Cases для этой страницы: "
@@ -1307,4 +1382,9 @@ print()
 print(
     f"Результаты сохранены: "
     f"{results_file}"
+)
+
+print(
+    f"Лог сохранён: "
+    f"{log_file_path}"
 )
