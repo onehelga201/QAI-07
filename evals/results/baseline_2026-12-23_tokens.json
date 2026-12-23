@@ -1,0 +1,63 @@
+{
+  "agent": {
+    "input": 313101,
+    "output": 71959,
+    "total": 385060,
+    "sessions": [
+      {
+        "id": "ses_d5d4ebc0affemCm2Xf5C5VF6jn",
+        "agent": "qa-orchestrator",
+        "input": 142135,
+        "output": 9631
+      },
+      {
+        "id": "ses_d5d4e544fffereNSKB8pgg90e1",
+        "agent": "requirement-review",
+        "input": 83680,
+        "output": 17507
+      },
+      {
+        "id": "ses_d5d4c7bdcffeGUiWMTpnA5qq1D",
+        "agent": "task-design",
+        "input": 50269,
+        "output": 25205
+      },
+      {
+        "id": "ses_d5d4c7bd8ffex994VeH8L9mLjq",
+        "agent": "test-design",
+        "input": 37017,
+        "output": 19616
+      }
+    ]
+  },
+  "judge": {
+    "input": 36325,
+    "output": 1870,
+    "total": 38195,
+    "sessions": [
+      {
+        "id": "ses_d5d48573bffewfqGKj343rWtNa",
+        "agent": null,
+        "input": 14053,
+        "output": 596
+      },
+      {
+        "id": "ses_d5d4817b3ffeN4W5up9Og4v2y4",
+        "agent": null,
+        "input": 8277,
+        "output": 760
+      },
+      {
+        "id": "ses_d5d47b754ffeywwIXaFIBxzvJk",
+        "agent": null,
+        "input": 13995,
+        "output": 514
+      }
+    ]
+  },
+  "total": {
+    "input": 349426,
+    "output": 73829,
+    "total": 423255
+  }
+}

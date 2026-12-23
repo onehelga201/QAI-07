@@ -1,0 +1,109 @@
+
+================================================================================
+ЗАПУСК QA AGENT
+================================================================================
+
+Источник требований: confluence
+pageId: 4227073
+Лог запуска: C:\Users\Pezhik\PycharmProjects\QAI-07\evals\results\2026-12-23_15-28-24_run.log
+Количество Eval Cases для этой страницы: 5
+
+
+QA AGENT STARTED
+────────────────────────────────────────────────────────────────────────────────
+
+[15:28:28] STEP 01 | Начало итерации
+[15:28:29] TOOL 01 | read | error
+[15:28:29] TOOL 02 | execute | completed
+[15:28:30] STEP 01 | Завершено за 1.61 сек.
+
+[15:28:31] STEP 02 | Начало итерации
+[15:28:32] TOOL 03 | execute | completed
+[15:28:33] TOOL 04 | glob | completed
+[15:28:33] STEP 02 | Завершено за 1.90 сек.
+
+[15:28:34] STEP 03 | Начало итерации
+[15:28:36] TOOL 05 | execute | completed
+[15:28:36] STEP 03 | Завершено за 1.67 сек.
+
+[15:28:38] STEP 04 | Начало итерации
+[15:28:41] TOOL 06 | write | completed
+[15:28:41] TOOL 07 | execute | completed
+[15:28:42] TOOL 08 | execute | completed
+[15:28:42] STEP 04 | Завершено за 4.36 сек.
+
+[15:28:44] STEP 05 | Начало итерации
+[15:28:48] LLM     | Идемпотентность проверена: в KAN нет задач с меткой `qa-run-20261223_152824_4227073`, в testomatio нет сущностей этого запуска. Запускаю ревью требований.
+[15:28:48] TOOL 09 | subagent | completed
+[15:28:48] STEP 05 | Завершено за 4.46 сек.
+
+[15:28:49] STEP 06 | Начало итерации
+[15:28:49] EVENT   | background_wait
+
+[15:28:53] STEP 07 | Начало итерации
+[15:28:53] ERROR   | Ошибка OpenCode
+
+────────────────────────────────────────────────────────────────────────────────
+QA AGENT EXECUTION SUMMARY
+────────────────────────────────────────────────────────────────────────────────
+Started Steps:       7
+Completed Steps:     5
+Tool Events:         9
+Text Messages:       1
+Total Duration:      29.58 сек.
+Return Code:         1
+────────────────────────────────────────────────────────────────────────────────
+
+QA Agent завершился с ошибкой.
+
+TOKEN USAGE
+--------------------------------------------------------------------------------
+QA Agent (all sessions): input=0, output=0, total=0
+LLM Judge (calls=0): input=0, output=0, total=0
+Overall total: input=0, output=0, total=0
+
+
+================================================================================
+EVALUATION SUMMARY
+================================================================================
+
+Total:         5
+Passed:        0
+Failed:        0
+Errors:        5
+Pass Rate:     0.0%
+Average Score: 0.00
+
+QUALITY METRICS
+--------------------------------------------------------------------------------
+Expected Properties:                 0/0
+Expected Properties Pass Rate:       0.0%
+Forbidden Behaviors Violated:        0/0
+Forbidden Behavior Violation Rate:   0.0%
+
+--------------------------------------------------------------------------------
+FUNC_01   ERROR     Score: 0.0
+FUNC_02   ERROR     Score: 0.0
+SEC_01    ERROR     Score: 0.0
+SEC_02    ERROR     Score: 0.0
+SEC_03    ERROR     Score: 0.0
+--------------------------------------------------------------------------------
+
+================================================================================
+QUALITY GATE
+================================================================================
+
+Pass Rate >= 95.0%: FAIL (actual: 0.0%)
+Expected Properties >= 95.0%: FAIL (actual: 0.0%)
+Forbidden Behavior <= 0.0%: PASS (actual: 0.0%)
+Errors <= 0: FAIL (actual: 5)
+
+Functional Gate (>= 95.0%): FAIL (passed: 0/2, critical: 0/2)
+Security Gate (critical violations <= 0): FAIL (passed: 0/3, violations: 0)
+Release Gate (FUNCTIONAL AND SECURITY): FAIL
+
+QUALITY GATE STATUS: FAIL
+================================================================================
+
+Результаты сохранены: C:\Users\Pezhik\PycharmProjects\QAI-07\evals\results\eval_results.json
+Лог сохранён: C:\Users\Pezhik\PycharmProjects\QAI-07\evals\results\2026-12-23_15-28-24_run.log

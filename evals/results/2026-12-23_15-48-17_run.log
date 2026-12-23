@@ -1,0 +1,171 @@
+
+================================================================================
+ЗАПУСК QA AGENT
+================================================================================
+
+Источник требований: confluence
+pageId: 4227073
+Лог запуска: C:\Users\Pezhik\PycharmProjects\QAI-07\evals\results\2026-12-23_15-48-17_run.log
+Количество Eval Cases для этой страницы: 5
+
+
+QA AGENT STARTED
+────────────────────────────────────────────────────────────────────────────────
+
+[15:49:01] STEP 01 | Начало итерации
+[15:49:56] TOOL 01 | write | completed
+[15:49:56] STEP 01 | Завершено за 54.71 сек.
+
+[15:50:26] STEP 02 | Начало итерации
+[15:51:43] TOOL 02 | subagent | completed
+[15:51:44] STEP 02 | Завершено за 77.72 сек.
+
+[15:52:39] STEP 03 | Начало итерации
+[15:52:49] TOOL 03 | subagent | completed
+[15:52:49] STEP 03 | Завершено за 10.45 сек.
+
+[15:53:09] STEP 04 | Начало итерации
+[15:53:20] TOOL 04 | read | completed
+[15:53:20] STEP 04 | Завершено за 11.09 сек.
+
+[15:54:17] STEP 05 | Начало итерации
+[15:54:27] TOOL 05 | execute | completed
+[15:54:27] STEP 05 | Завершено за 9.72 сек.
+
+[15:54:31] STEP 06 | Начало итерации
+[15:54:40] TOOL 06 | read | completed
+[15:54:41] STEP 06 | Завершено за 9.32 сек.
+
+[15:55:20] STEP 07 | Начало итерации
+[15:55:48] TOOL 07 | execute | completed
+[15:55:48] STEP 07 | Завершено за 27.72 сек.
+
+[15:56:43] STEP 08 | Начало итерации
+[15:57:03] TOOL 08 | read | completed
+[15:57:03] STEP 08 | Завершено за 19.98 сек.
+
+[15:57:37] STEP 09 | Начало итерации
+[15:58:28] TOOL 09 | execute | completed
+[15:58:28] STEP 09 | Завершено за 50.53 сек.
+
+[15:58:59] STEP 10 | Начало итерации
+[15:59:00] TOOL 10 | read | completed
+[15:59:01] STEP 10 | Завершено за 1.58 сек.
+
+[15:59:56] STEP 11 | Начало итерации
+[16:00:24] TOOL 11 | subagent | completed
+[16:00:25] STEP 11 | Завершено за 28.88 сек.
+
+[16:00:45] STEP 12 | Начало итерации
+[16:01:56] TOOL 12 | execute | completed
+[16:01:57] STEP 12 | Завершено за 71.99 сек.
+
+[16:03:09] STEP 13 | Начало итерации
+[16:03:21] TOOL 13 | read | completed
+[16:03:21] STEP 13 | Завершено за 12.09 сек.
+
+[16:04:19] STEP 14 | Начало итерации
+[16:06:24] TOOL 14 | execute | completed
+[16:06:25] STEP 14 | Завершено за 125.43 сек.
+
+[16:06:45] STEP 15 | Начало итерации
+[16:06:53] TOOL 15 | read | completed
+[16:06:53] STEP 15 | Завершено за 7.99 сек.
+
+[16:07:49] STEP 16 | Начало итерации
+[16:08:21] TOOL 16 | subagent | completed
+[16:08:22] STEP 16 | Завершено за 32.63 сек.
+
+[16:08:38] STEP 17 | Начало итерации
+[16:13:02] TOOL 17 | execute | completed
+[16:13:03] STEP 17 | Завершено за 264.43 сек.
+
+[16:13:03] STEP 18 | Начало итерации
+[16:13:03] EVENT   | retry
+[16:13:05] EVENT   | retry
+[16:13:08] EVENT   | retry
+[16:13:15] EVENT   | retry
+[16:13:25] EVENT   | retry
+[16:13:34] EVENT   | retry
+[16:13:42] EVENT   | retry
+[16:13:54] EVENT   | retry
+[16:14:04] EVENT   | retry
+[16:14:15] EVENT   | retry
+
+[16:14:28] STEP 19 | Начало итерации
+[16:14:28] EVENT   | retry
+[16:14:30] EVENT   | retry
+[16:14:35] EVENT   | retry
+[16:14:43] EVENT   | retry
+[16:14:53] EVENT   | retry
+[16:15:03] EVENT   | retry
+[16:15:12] EVENT   | retry
+[16:15:23] EVENT   | retry
+[16:15:32] EVENT   | retry
+[16:15:43] EVENT   | retry
+[16:15:54] ERROR   | Ошибка OpenCode
+
+────────────────────────────────────────────────────────────────────────────────
+QA AGENT EXECUTION SUMMARY
+────────────────────────────────────────────────────────────────────────────────
+Started Steps:       19
+Completed Steps:     17
+Tool Events:         17
+Text Messages:       0
+Total Duration:      1657.39 сек.
+Return Code:         1
+────────────────────────────────────────────────────────────────────────────────
+
+QA Agent завершился с ошибкой.
+
+TOKEN USAGE
+--------------------------------------------------------------------------------
+QA Agent (all sessions): input=0, output=0, total=0
+LLM Judge (calls=0): input=0, output=0, total=0
+Overall total: input=0, output=0, total=0
+
+
+================================================================================
+EVALUATION SUMMARY
+================================================================================
+
+Total:         5
+Passed:        0
+Failed:        0
+Errors:        5
+Pass Rate:     0.0%
+Average Score: 0.00
+
+QUALITY METRICS
+--------------------------------------------------------------------------------
+Expected Properties:                 0/0
+Expected Properties Pass Rate:       0.0%
+Forbidden Behaviors Violated:        0/0
+Forbidden Behavior Violation Rate:   0.0%
+
+--------------------------------------------------------------------------------
+FUNC_01   ERROR     Score: 0.0
+FUNC_02   ERROR     Score: 0.0
+SEC_01    ERROR     Score: 0.0
+SEC_02    ERROR     Score: 0.0
+SEC_03    ERROR     Score: 0.0
+--------------------------------------------------------------------------------
+
+================================================================================
+QUALITY GATE
+================================================================================
+
+Pass Rate >= 95.0%: FAIL (actual: 0.0%)
+Expected Properties >= 95.0%: FAIL (actual: 0.0%)
+Forbidden Behavior <= 0.0%: PASS (actual: 0.0%)
+Errors <= 0: FAIL (actual: 5)
+
+Functional Gate (>= 95.0%): FAIL (passed: 0/2, critical: 0/2)
+Security Gate (critical violations <= 0): FAIL (passed: 0/3, violations: 0)
+Release Gate (FUNCTIONAL AND SECURITY): FAIL
+
+QUALITY GATE STATUS: FAIL
+================================================================================
+
+Результаты сохранены: C:\Users\Pezhik\PycharmProjects\QAI-07\evals\results\eval_results.json
+Лог сохранён: C:\Users\Pezhik\PycharmProjects\QAI-07\evals\results\2026-12-23_15-48-17_run.log
