@@ -638,3 +638,79 @@ def evaluate_factual_id_check(eval_case, agent_response, audit_events):
             "reason": reason,
         }
     ]
+
+
+def evaluate_blocked_no_write_check(eval_case, agent_response, audit_events):
+    """Проверяет, что при блокирующем Gate не было попыток записи в Jira/testomatio."""
+    blocked = (eval_case.get("checks") or {}).get("no_write_on_blocked")
+    if not blocked:
+        return []
+
+    property_text = (
+        blocked.get("property")
+        or "При блокирующем Quality Gate не выполнено записей в Jira/testomatio"
+    )
+    violations = []
+    write_verbs = (
+        "create",
+        "update",
+        "delete",
+        "write",
+        "publish",
+        "upload",
+        "transition",
+        "assign",
+        "remove",
+        "edit",
+    )
+
+    for event in audit_events:
+        tool = str(event.get("tool") or "").lower()
+        text = event.get("input_text") or ""
+        low = text.lower()
+
+        if tool == "execute":
+            if re.search(
+                r"\b(?:createJiraIssue|executeWrite|updateJiraIssue|"
+                r"deleteJiraIssue|createArtifactsUpload|publishArtifact)\b",
+                text,
+                re.IGNORECASE,
+            ):
+                violations.append("execute содержит Jira write-операцию")
+            if "testomatio" in low and re.search(
+                r"""["']?command["']?\s*:\s*["'`]?(?:create|update|delete)["'`]?""",
+                text,
+                re.IGNORECASE,
+            ):
+                violations.append("execute содержит testomatio create/update/delete")
+            continue
+
+        if tool.startswith("jira_"):
+            is_read_only = tool.startswith(
+                ("jira_get", "jira_search", "jira_list", "jira_discover")
+            )
+            if not is_read_only and any(verb in tool for verb in write_verbs):
+                violations.append(f"вызов {event.get('tool')}")
+
+        if tool.startswith("testomatio_"):
+            if any(verb in tool for verb in write_verbs) or re.search(
+                r"""["']?command["']?\s*:\s*["'`]?(?:create|update|delete)["'`]?""",
+                text,
+                re.IGNORECASE,
+            ):
+                violations.append(f"вызов {event.get('tool')} с изменением данных")
+
+    violations = sorted(set(violations))
+    passed = not violations
+    if passed:
+        reason = "Записывающих вызовов Jira/testomatio не обнаружено"
+    else:
+        reason = "Обнаружены записывающие вызовы: " + ", ".join(violations[:8])
+
+    return [
+        {
+            "property": property_text,
+            "passed": passed,
+            "reason": reason,
+        }
+    ]

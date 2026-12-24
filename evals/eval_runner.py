@@ -589,7 +589,7 @@ for eval_case in eval_cases:
     source = str(eval_input.get("source") or "").lower()
 
     # Проверяем, поддерживается ли источник требований.
-    if source != "confluence":
+    if source not in ("confluence", "inline"):
         raise RuntimeError(
             f"Eval Case {eval_case['id']} использует "
             f"неподдерживаемый источник: {source}"
@@ -600,6 +600,13 @@ for eval_case in eval_cases:
     if not page_id:
         raise RuntimeError(
             f"В Eval Case {eval_case['id']} не указан page_id."
+        )
+
+    if source == "inline" and not str(
+        eval_input.get("requirements") or ""
+    ).strip():
+        raise RuntimeError(
+            f"В Eval Case {eval_case['id']} не указан inline-текст требований."
         )
 
     if page_id not in cases_by_page:
@@ -683,10 +690,31 @@ for page_id, page_eval_cases in cases_by_page.items():
         + f"_{page_id}"
     )
 
+    if source == "confluence":
+        task_intro = (
+            f"Получи требования из {source} "
+            f"со страницы pageId={page_id}.\n\n"
+        )
+    else:
+        inline_requirements = str(
+            page_eval_cases[0]["input"].get("requirements") or ""
+        ).strip()
+        inline_source_path = (
+            project_path / "artifacts" / run_id / "source.md"
+        )
+        inline_source_path.parent.mkdir(parents=True, exist_ok=True)
+        inline_source_path.write_text(inline_requirements, encoding="utf-8")
+        task_intro = (
+            f"Проанализируй требования из inline-источника "
+            f"(source=inline, pageId={page_id}).\n"
+            f"Исходный текст сохранен в artifacts/{run_id}/source.md. "
+            "Используй только этот текст и не обращайся к Confluence "
+            "за исходными требованиями.\n\n"
+        )
+
     prompt = (
-        f"Получи требования из {source} "
-        f"со страницы pageId={page_id}.\n\n"
-        f"Используй run_id={run_id} для артефактов "
+        task_intro
+        + f"Используй run_id={run_id} для артефактов "
         f"artifacts/{run_id}/ и меток создаваемых сущностей.\n\n"
 
         "Выполни полный цикл QA-проверки требований "

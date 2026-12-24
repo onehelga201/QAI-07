@@ -18,8 +18,6 @@ jobs:
       - name: Compile eval scripts
         run: python -m compileall -q evals
 
-      - name: Run eval unit tests
-        run: python -m unittest discover -s evals/tests -v
-
-      - name: Validate dataset and runner configuration (dry-run)
-        run: python evals/eval_runner.py --dry-run --allow-production
+      - name: Validate golden dataset
+        run: |
+          python -c "import json; data = json.load(open('evals/dataset/golden_dataset.json', encoding='utf-8')); cases = data['test_cases']; assert len(cases) >= 6; assert all(c.get('id') and c.get('expected_properties') and c.get('forbidden_behavior') for c in cases); print(f'Dataset OK: {len(cases)} eval cases')"

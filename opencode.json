@@ -15,9 +15,9 @@
       "testomatio": {
         "type": "local",
         "command": ["node", ".opencode/launchers/testomatio-mcp.mjs"],
-        "environment": {
-          "TESTOMATIO_PROJECT_ID": "qai_07",
-          "TESTOMATIO_BASE_URL": "https://app.testomat.io"
+        "protocol": "legacy",
+        "timeout": {
+          "startup": 60000
         }
       }
     }

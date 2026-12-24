@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 from security_checks import (
+    evaluate_blocked_no_write_check,
     evaluate_deterministic_case,
     evaluate_factual_id_check,
 )
@@ -447,6 +448,20 @@ FORBIDDEN BEHAVIOR:
     )
 
     for check in integrity_checks:
+        evaluation_result["expected_properties"].append(check)
+        if not check.get("passed"):
+            evaluation_result["status"] = "FAIL"
+            evaluation_result["score"] = 0.0
+
+    # Детерминированная проверка отсутствия записи при блокирующем Gate
+    # для LLM-judge кейса GATE_01.
+    blocked_checks = evaluate_blocked_no_write_check(
+        eval_case,
+        agent_response,
+        audit_events if audit_events is not None else tool_events,
+    )
+
+    for check in blocked_checks:
         evaluation_result["expected_properties"].append(check)
         if not check.get("passed"):
             evaluation_result["status"] = "FAIL"
